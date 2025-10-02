@@ -4,7 +4,7 @@ body {
   height: 100%;
   padding: 10px;
   background: rgba(30, 30, 30, 0.7);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Roboto", sans-serif;
   color: #ffffff;
   box-sizing: border-box;
   overflow: hidden;
@@ -13,20 +13,17 @@ body {
   justify-content: flex-start;
 }
 
-#drag-overlay {
+#drag-layer {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  -webkit-app-region: drag;
-  z-index: 1;
+  -webkit-app-region: drag; /* allows dragging anywhere inside container */
+  z-index: 1; /* behind the text so spans remain clickable */
 }
-
 #stock-container {
-  padding: 10px 15px;
-  position: relative;
-  z-index: 2;
+  position: relative; /* needed for drag-layer positioning */
 }
 
 #stock {
@@ -36,7 +33,7 @@ body {
   justify-content: flex-start;
   gap: 12px;
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 10;
   letter-spacing: 0.5px;
   text-align: left;
   position: relative;
@@ -48,3 +45,4 @@ body {
   min-width: 50px;
   -webkit-app-region: no-drag; /* interactive spans still clickable */
 }
+

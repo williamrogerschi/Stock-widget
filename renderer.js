@@ -1,40 +1,50 @@
 
 const API_KEY = "cmk9m6hr01qi6gquq3h0cmk9m6hr01qi6gquq3hg"
-const SYMBOL = "SPY"
+const stockSymbols = ["TSLA", "SHOP", "SPY"]
 
 
 async function getStock(symbol) {
   try {
-    const res = await fetch(
-      `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${API_KEY}`
-    );
-    const data = await res.json();
+    const response = await fetch(`https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${API_KEY}`);
+    const data = await response.json();
 
-    if (data.c) {
-      const price = data.c.toFixed(2);
-      const high = data.h.toFixed(2);
-      const low = data.l.toFixed(2);
-      const netChange = (data.c - data.pc).toFixed(2);
-      const percentChange = ((data.c - data.pc) / data.pc * 100).toFixed(2);
-
-      document.getElementById("stock").innerHTML = `
-        <div>${symbol}: $${price}</div>
-        <div>H: $${high} | L: $${low}</div>
-        <div>(${percentChange}%)</div>
-      `;
-    } else {
-      document.getElementById("stock").innerText = "No data";
+    if (data.c === undefined) {
       console.error("API response error:", data);
+      return null;
     }
+
+    return {
+      symbol: symbol,
+      current: data.c,
+      high: data.h,
+      low: data.l,
+      open: data.o,
+      prevClose: data.pc,
+      change: (data.c - data.pc).toFixed(2),
+      percent: (((data.c - data.pc)/data.pc)*100).toFixed(2)
+    };
   } catch (err) {
-    document.getElementById("stock").innerText = "Error loading stock";
     console.error(err);
+    return null;
   }
 }
 
-getStock(SYMBOL)
+// Update DOM
+async function updateStocks() {
+  const stockContainer = document.getElementById("stock");
+  stockContainer.innerHTML = ""; // clear old data
 
-setInterval(() => {
-    console.log("Refreshing stock...")
-    getStock(SYMBOL)},
-     60000)
+  for (const symbol of stockSymbols) {
+    const stock = await getStock(symbol);
+    if (stock) {
+      const span = document.createElement("span");
+      span.textContent = `${stock.symbol}: $${stock.current} H:${stock.high} L:${stock.low} ${stock.percent}%`;
+      stockContainer.appendChild(span);
+    }
+  }
+}
+
+
+updateStocks();
+
+setInterval(updateStocks, 10000);
