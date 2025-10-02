@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  background: rgba(30, 30, 30, 0.7);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+#drag-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-app-region: drag;
+  z-index: 1;
+}
+
+#stock-container {
+  padding: 10px 15px;
+  position: relative;
+  z-index: 2;
+}
+
+#stock {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+#stock span {
+  flex: 0 1 auto;
+  min-width: 50px;
+  -webkit-app-region: no-drag; /* interactive spans still clickable */
+}
