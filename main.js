@@ -1,13 +1,13 @@
-const { app, BrowserWindow, screen } = require('electron');
+const { app, BrowserWindow, screen } = require('electron')
 
 app.whenReady().then(() => {
-  const display = screen.getPrimaryDisplay();
-  const { width } = display.workArea; // width of the usable screen
-  const winWidth = 325; // your window width
-  const winHeight = 100; // your window height
+  const display = screen.getPrimaryDisplay()
+  const { width } = display.workArea
+  const winWidth = 400
+  const winHeight = 200
 
-  const paddingTop = 20;
-  const paddingRight = 20;
+  const paddingTop = 20
+  const paddingRight = 20
 
   const win = new BrowserWindow({
     width: winWidth,
@@ -21,17 +21,17 @@ app.whenReady().then(() => {
       nodeIntegration: true,
       contextIsolation: false
     }
-  });
+  })
 
-  // Position top-right
+
   win.setBounds({
     x: width - winWidth - paddingRight,
     y: paddingTop,
     width: winWidth,
     height: winHeight
-  });
+  })
 
-  win.loadFile('index.html');
+  win.loadFile('index.html')
 
-  //  win.webContents.openDevTools({ mode: "detach" });
-});
+   win.webContents.openDevTools({ mode: "detach" })
+})

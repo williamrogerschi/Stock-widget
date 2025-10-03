@@ -1,11 +1,20 @@
+@font-face {
+  font-family: 'Neue Regrade Regular';
+  src: url('./Neue Regrade Regular.otf') format('opentype');
+  font-weight: normal;
+}
+
+html, body {
+  height: 100%;
+}
+
 body {
   margin: 0;
   width: 100%;
-  height: 100%;
-  padding: 10px;
+  /* padding: 10px; */
   background: rgba(30, 30, 30, 0.7);
-  font-family: "Roboto", sans-serif;
-  color: #ffffff;
+  font-family: 'Neue Regrade Regular', sans-serif;
+  color: #bbc3d8;
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
@@ -14,35 +23,59 @@ body {
 }
 
 #drag-layer {
+  height: 25px;
+  width: 100%;
+  -webkit-app-region: drag;
   position: absolute;
-  top: 0;
+}
+
+#stock-container {
+  position: absolute;
+  top: 20px;
   left: 0;
   right: 0;
   bottom: 0;
-  -webkit-app-region: drag; /* allows dragging anywhere inside container */
-  z-index: 1; /* behind the text so spans remain clickable */
+  margin-top: 4px;
+  padding: 0px 0px 10px 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-app-region: no-drag;
 }
-#stock-container {
-  position: relative; /* needed for drag-layer positioning */
+
+#stock-container::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
 }
 
 #stock {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
+  flex-direction: column;
   gap: 12px;
   font-size: 0.7rem;
   font-weight: 10;
   letter-spacing: 0.5px;
   text-align: left;
   position: relative;
-  z-index: 2;
+}
+
+.stock-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  -webkit-app-region: no-drag;
 }
 
 #stock span {
   flex: 0 1 auto;
   min-width: 50px;
-  -webkit-app-region: no-drag; /* interactive spans still clickable */
+  -webkit-app-region: no-drag;
 }
 
+.symbol-price {
+  -webkit-app-region: no-drag;
+}
+
+.stat {
+  padding: 0 5px;
+  -webkit-app-region: no-drag;
+}
