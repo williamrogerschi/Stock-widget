@@ -11,5 +11,8 @@
   "license": "ISC",
   "devDependencies": {
     "electron": "^38.2.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.0"
   }
 }

@@ -1,5 +1,6 @@
 const API_KEY = "cmk9m6hr01qi6gquq3h0cmk9m6hr01qi6gquq3hg"
 const stockSymbols = ["TSLA", "SHOP", "NVDA", "VTV", "GLOF", "VLUE", "DYNF", "QUAL", "USMV"]
+const { showChart } = require("./chart.js")
 
 
 function formatPrice(num) {
@@ -45,26 +46,36 @@ async function updateStocks() {
     if (!stock) continue
 
 
-    const stockRow = document.createElement("div")
-    stockRow.classList.add("stock-row")
+    const stockButton = document.createElement("button")
+    stockButton.classList.add("stock-btn")
+    stockButton.onclick = () => showChart(stock.symbol)
+
+    const leftContainer = document.createElement("div")
+    leftContainer.classList.add("stock-left")
 
 
     const symbolPrice = document.createElement("span")
     symbolPrice.textContent = `${stock.symbol}: $${formatPrice(stock.current)}`
-    stockRow.appendChild(symbolPrice)
+    leftContainer.appendChild(symbolPrice)
 
  
     const high = document.createElement("span")
     high.textContent = `H: $${formatPrice(stock.high)}`
-    stockRow.appendChild(high)
+    leftContainer.appendChild(high)
 
 
     const low = document.createElement("span")
     low.textContent = `L: $${formatPrice(stock.low)}`
-    stockRow.appendChild(low)
+    leftContainer.appendChild(low)
+
+    stockButton.appendChild(leftContainer)
+
+    const rightContainer = document.createElement("div")
+    rightContainer.classList.add("stock-right")
 
     const change = document.createElement("span")
     change.textContent = `${stock.change} (${stock.percent}%)`
+    change.classList.add("stat")
 
     if (stock.change > 0) {
       change.style.color = "#4caf50"; // green
@@ -74,9 +85,10 @@ async function updateStocks() {
       change.style.color = "#ffffff"; // neutral
     }
 
-    stockRow.appendChild(change)
+    rightContainer.appendChild(change)
+    stockButton.appendChild(rightContainer)
 
-    stockContainer.appendChild(stockRow)
+    stockContainer.appendChild(stockButton)
   }
 }
 

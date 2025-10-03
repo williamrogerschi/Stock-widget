@@ -56,14 +56,9 @@ body {
   letter-spacing: 0.5px;
   text-align: left;
   position: relative;
+  align-items: center;
 }
 
-.stock-row {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  -webkit-app-region: no-drag;
-}
 
 #stock span {
   flex: 0 1 auto;
@@ -78,4 +73,61 @@ body {
 .stat {
   padding: 0 5px;
   -webkit-app-region: no-drag;
+}
+
+.stock-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  text-align: left;
+  color: #bbc3d8;
+}
+
+.stock-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.stock-btn:active {
+  transform: translateY(0);
+}
+
+.stock-left {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.stock-right {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 80px;
+}
+
+.symbol-price {
+  font-weight: 600;
+}
+
+.stat {
+  padding: 0 5px;
+}
+
+#chart-container {
+  width: 100%;
+  height: 200px;  /* fixed height for chart */
+  margin-top: 8px;
+}
+#chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
