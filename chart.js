@@ -1,10 +1,11 @@
 const Chart = require('chart.js/auto')
 const API_KEY = "cmk9m6hr01qi6gquq3h0cmk9m6hr01qi6gquq3hg"
+const { ipcRenderer } = require('electron')
 
 let activeChart = null
 let activeTicker = null
 let priceHistory = {}
-let chartInterval = null  // store setInterval reference
+let chartInterval = null
 
 async function getStockPrice(ticker) {
     try {
@@ -22,26 +23,31 @@ async function getStockPrice(ticker) {
 }
 
 async function showChart(ticker) {
+    const stockContainer = document.getElementById('stock-container')
     const chartContainer = document.getElementById('chart-container')
     const ctx = document.getElementById('stock-chart').getContext('2d')
 
-    // Toggle off if clicking same ticker
+    const chartHeight = 200
+    const padding = 10
+    ipcRenderer.send('resize-window', stockContainer.scrollHeight + chartContainer.scrollHeight + padding)
+
+ 
     if (activeTicker === ticker) {
-        chartContainer.style.display = 'none'
+        chartContainer.classList.remove('visible')
         if (activeChart) activeChart.destroy()
         activeChart = null
         activeTicker = null
         if (chartInterval) clearInterval(chartInterval)
+
+        ipcRenderer.send('resize-window', stockContainer.scrollHeight + padding)
         return
     }
 
-    // Reset old chart + polling
     if (activeChart) activeChart.destroy()
     if (chartInterval) clearInterval(chartInterval)
-
     priceHistory[ticker] = []
 
-    // Fetch first price + init chart
+
     const firstPoint = await getStockPrice(ticker)
     if (!firstPoint) return
     priceHistory[ticker].push(firstPoint)
@@ -53,7 +59,7 @@ async function showChart(ticker) {
             datasets: [{
                 label: ticker,
                 data: [firstPoint.current],
-                borderColor: '#4caf50',
+                borderColor: '#4caf4f83',
                 backgroundColor: 'rgba(76, 175, 80, 0.2)',
                 tension: 0.2
             }]
@@ -66,10 +72,12 @@ async function showChart(ticker) {
         }
     })
 
-    chartContainer.style.display = 'block'
+    chartContainer.classList.add('visible')
     activeTicker = ticker
 
-    // Keep polling every 5s
+    const newHeight = document.getElementById('app-container').scrollHeight + chartHeight + padding
+    ipcRenderer.send('resize-window', newHeight)
+
     chartInterval = setInterval(async () => {
         const pricePoint = await getStockPrice(ticker)
         if (!pricePoint) return

@@ -7,13 +7,16 @@
   </head>
   <body>
     <div id="drag-layer"></div>
-    <div id="stock-container">
-      <div id="stock">
+    <div id="app-container">
+      <div id="stock-container">
+        <div id="stock">
+        </div>
+      </div>
+      <div id="chart-container">
+        <canvas id="stock-chart"></canvas>
       </div>
     </div>
-    <div id="chart-container" style=" display: none">
-        <canvas id="stock-chart"></canvas>
-    </div>
+
     <script type="module" src="renderer.js"></script>
   </body>
 </html>

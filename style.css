@@ -6,19 +6,19 @@
 
 html, body {
   height: 100%;
+  margin: 0;
 }
 
 body {
   margin: 0;
   width: 100%;
-  /* padding: 10px; */
   background: rgba(30, 30, 30, 0.7);
   font-family: 'Neue Regrade Regular', sans-serif;
   color: #bbc3d8;
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: flex-start;
 }
 
@@ -26,19 +26,24 @@ body {
   height: 25px;
   width: 100%;
   -webkit-app-region: drag;
-  position: absolute;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#app-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
 }
 
 #stock-container {
-  position: absolute;
-  top: 20px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin-top: 4px;
-  padding: 0px 0px 10px 20px;
+  flex: 1;
   overflow-y: auto;
-  overflow-x: hidden;
+  padding: 20px;
+  transition: flex 0.3s ease;
   -webkit-app-region: no-drag;
 }
 
@@ -123,11 +128,21 @@ body {
 }
 
 #chart-container {
-  width: 100%;
-  height: 200px;  /* fixed height for chart */
-  margin-top: 8px;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  box-sizing: border-box;
+  transition: height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
 }
-#chart-container canvas {
+
+#chart-container.visible {
+  height: 200px; /* or whatever height your chart should have */
+  opacity: 1;
+  padding: 0 20px 10px 20px;
+}
+
+canvas {
   width: 100% !important;
   height: 100% !important;
 }

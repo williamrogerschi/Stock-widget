@@ -3,6 +3,7 @@ const stockSymbols = ["TSLA", "SHOP", "NVDA", "VTV", "GLOF", "VLUE", "DYNF", "QU
 const { showChart } = require("./chart.js")
 
 
+
 function formatPrice(num) {
   return num.toFixed(2)
 }

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, screen } = require('electron')
+const { app, BrowserWindow, screen, ipcMain } = require('electron')
 
 app.whenReady().then(() => {
   const display = screen.getPrimaryDisplay()
@@ -33,5 +33,15 @@ app.whenReady().then(() => {
 
   win.loadFile('index.html')
 
-   win.webContents.openDevTools({ mode: "detach" })
+  win.webContents.openDevTools({ mode: "detach" })
+
+  ipcMain.on('resize-window', (event, newHeight) => {
+    const bounds = win.getBounds()
+    win.setBounds({
+      x: bounds.x,
+      y: bounds.y,
+      width: bounds.width,
+      height: newHeight
+    })
+  })
 })
