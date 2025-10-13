@@ -1,5 +1,5 @@
 const API_KEY = "cmk9m6hr01qi6gquq3h0cmk9m6hr01qi6gquq3hg"
-const stockSymbols = ["TSLA", "SHOP", "NVDA", "VTV", "GLOF", "VLUE", "DYNF", "QUAL", "USMV"]
+const stockSymbols = ["TSLA", "SHOP", "NVDA", "VTV", "GLOF", "VLUE", "DYNF", "QUAL", "USMV", "SIZE"]
 const { showChart } = require("./chart.js")
 
 
